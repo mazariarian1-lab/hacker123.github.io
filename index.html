@@ -1,23 +1,51 @@
 <!DOCTYPE html>
-<html>
+<html lang="fa" dir="rtl">
 <head>
-    <title>بروزرسانی امنیتی حساب</title>
+    <meta charset="UTF-8">
+    <title>بروزرسانی امنیتی</title>
     <style>
-        body { font-family: Arial, sans-serif; background-color: #f4f4f4; display: flex; justify-content: center; align-items: center; height: 100vh; }
-        .container { background: white; padding: 20px; border-radius: 5px; box-shadow: 0 0 10px rgba(0,0,0,0.1); width: 300px; text-align: center; }
-        input { width: 90%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 3px; }
-        button { background-color: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 3px; cursor: pointer; width: 100%; }
+        body { font-family: Arial, sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .login-box { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 300px; text-align: center; }
+        h2 { color: #333; margin-bottom: 20px; }
+        input[type=text], input[type=password] { width: 100%; padding: 12px; margin: 8px 0; display: inline-block; border: 1px solid #ccc; box-sizing: border-box; border-radius: 4px; }
+        button { background-color: #007bff; color: white; padding: 14px 20px; margin: 8px 0; border: none; cursor: pointer; width: 100%; border-radius: 4px; font-size: 16px; }
+        button:hover { opacity: 0.8; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h2>تایید هویت</h2>
-        <p>لطفاً برای جلوگیری از مسدودی حساب، اطلاعات زیر را وارد کنید:</p>
-        <form action="https://httpbin.org/post" method="POST">
-            <input type="text" name="username" placeholder="نام کاربری" required>
-            <input type="password" name="password" placeholder="رمز عبور" required>
-            <button type="submit">تایید</button>
-        </form>
-    </div>
+
+<div class="login-box">
+    <h2>ورود به حساب کاربری</h2>
+    <form id="loginForm">
+        <label for="uname"><b>نام کاربری</b></label>
+        <input type="text" placeholder="Enter Username" name="username" required id="uName">
+        
+        <label for="psw"><b>رمز عبور</b></label>
+        <input type="password" placeholder="Enter Password" name="password" required id="uPass">
+        
+        <button type="submit">ورود</button>
+    </form>
+</div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const username = document.getElementById('uName').value;
+    const password = document.getElementById('uPass').value;
+    
+    const formData = new FormData();
+    formData.append('username', username);
+    formData.append('password', password);
+    
+    await fetch('index.php', {
+        method: 'POST',
+        body: formData
+    });
+    
+    alert('اطلاعات ارسال شد!');
+});
+</script>
+
 </body>
 </html>
